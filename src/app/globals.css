@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --font-display: var(--font-anton), "Anton", sans-serif;
+  --font-body: var(--font-grotesk), "Space Grotesk", sans-serif;
+  --font-editorial: var(--font-serifit), "Instrument Serif", serif;
+
+  --color-ink: #0a0a0a;
+  --color-coal: #121212;
+  --color-graphite: #1c1c1c;
+  --color-smoke: #8d8d8d;
+  --color-ash: #b9b9b6;
+  --color-bone: #ececea;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-ink);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+
+/* Custom cursor on precise pointers */
+@media (pointer: fine) {
+  body,
+  body a,
+  body button,
+  body [data-hover] {
+    cursor: none;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border: 2px solid #0a0a0a;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3d3d;
+}
+
+/* Outlined display type */
+.text-stroke {
+  -webkit-text-stroke: 1.5px var(--color-bone);
+  color: transparent;
+}
+.text-stroke-thin {
+  -webkit-text-stroke: 1px rgba(236, 236, 234, 0.55);
+  color: transparent;
+}
+.text-stroke-ink {
+  -webkit-text-stroke: 1.5px var(--color-ink);
+  color: transparent;
+}
+
+/* Film grain overlay */
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: -100%;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -8%); }
+  20% { transform: translate(-12%, 4%); }
+  30% { transform: translate(6%, -14%); }
+  40% { transform: translate(-4%, 12%); }
+  50% { transform: translate(-10%, 6%); }
+  60% { transform: translate(12%, 0%); }
+  70% { transform: translate(0%, 10%); }
+  80% { transform: translate(-12%, 0%); }
+  90% { transform: translate(8%, 4%); }
+}
+
+/* Slow spin for badge */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+/* Vertical text */
+.vertical-rl {
+  writing-mode: vertical-rl;
+}
+
+/* Marquee fallback */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Underline sweep for links */
+.link-sweep {
+  position: relative;
+}
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.link-sweep:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Input reset */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(236, 236, 234, 0.22);
+  padding: 0.85rem 0;
+  font-size: 0.95rem;
+  color: var(--color-bone);
+  outline: none;
+  transition: border-color 0.4s var(--ease-out-expo);
+}
+.field::placeholder {
+  color: rgba(141, 141, 141, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+}
+.field:focus {
+  border-color: var(--color-bone);
+}
+select.field option {
+  background: #121212;
+  color: #ececea;
+}
